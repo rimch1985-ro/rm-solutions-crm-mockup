@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RM Solutions · Mockup CRM Simplificado</title>
+  <meta name="description" content="Mockup navegable de CRM simplificado con pipeline, contactos, actividades y reportes comerciales. Diseñado y desarrollado por Rolando Medrano para RM Solutions." />
+  <link rel="icon" href="assets/rm-icon.png" />
+  <style>
+    :root{
+      --bg:#f5f1ea;--surface:#fffaf2;--surface-2:#f8f7f4;--card:#ffffff;--ink:#111827;--text:#172033;--text-2:#475569;--muted:#64748b;
+      --line:#e5ded2;--line-2:#eee6d8;--green:#10b981;--blue:#2563eb;--purple:#8b5cf6;--amber:#f59e0b;--rose:#ef4444;--teal:#14b8a6;
+      --shadow:0 18px 45px rgba(17,24,39,.10);--radius:24px;--gradient:linear-gradient(135deg,#10b981,#2563eb 55%,#8b5cf6);
+      --warm-gradient:linear-gradient(135deg,#fff7ed,#ecfeff 45%,#eef2ff);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 12% 8%,rgba(16,185,129,.13),transparent 25%),radial-gradient(circle at 90% 12%,rgba(139,92,246,.10),transparent 25%),linear-gradient(180deg,#f7f2e9 0%,#f6f7fb 58%,#f9fafb 100%);color:var(--text);min-height:100vh;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(17,24,39,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(17,24,39,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(circle at 42% 12%,#000 0,transparent 64%);pointer-events:none;z-index:-1}
+    a{color:inherit;text-decoration:none} button,input,select{font:inherit}
+    .app{display:grid;grid-template-columns:306px minmax(0,1fr);min-height:100vh}
+    .sidebar{position:sticky;top:0;height:100vh;padding:22px 18px;background:#111827;color:#f8fafc;display:flex;flex-direction:column;gap:20px;z-index:30;box-shadow:16px 0 50px rgba(17,24,39,.14)}
+    .brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border:1px solid rgba(255,255,255,.10);border-radius:22px;background:rgba(255,255,255,.06)}
+    .brand-logo{width:100%;max-width:230px;height:auto;display:block;object-fit:contain;filter:drop-shadow(0 12px 30px rgba(0,0,0,.22))}
+    .brand-caption{display:block;color:#b6c2d4;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.35}
+    .nav{display:grid;gap:8px}.nav button{width:100%;border:1px solid transparent;background:transparent;color:#a7b3c6;padding:13px 14px;border-radius:16px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.2s ease}.nav button:hover,.nav button.active{color:#fff;background:rgba(16,185,129,.13);border-color:rgba(16,185,129,.30)}.nav svg{width:18px;height:18px;stroke:currentColor}
+    .sidebar-card{padding:16px;border:1px solid rgba(255,255,255,.10);border-radius:20px;background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(37,99,235,.14),rgba(139,92,246,.16))}.sidebar-card small{color:#b6c2d4}.sidebar-card strong{display:block;margin:8px 0;color:#fff;font-size:.98rem}.sidebar-card p{margin:0;color:#d5deea;font-size:.86rem;line-height:1.5}
+    .credit{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(255,255,255,.06);margin-top:auto}.credit img{width:60px;height:60px;border-radius:18px;display:block;object-fit:cover;box-shadow:0 8px 24px rgba(37,99,235,.22)}.credit strong{display:block;color:#fff}.credit span{display:block;color:#b6c2d4;font-size:.84rem;margin-top:2px}.credit .role{font-size:.74rem;color:#76f5d3;text-transform:uppercase;letter-spacing:.12em;margin-top:5px}
+    .main{min-width:0}.topbar{position:sticky;top:0;z-index:25;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--line);background:rgba(255,250,242,.82);backdrop-filter:blur(18px)}.topbar-left{display:flex;align-items:center;gap:12px}.mobile-toggle{display:none;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:14px;padding:10px;cursor:pointer}.search{position:relative;min-width:min(430px,42vw)}.search input{width:100%;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:999px;padding:13px 18px 13px 43px;outline:none}.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+    .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pill-btn{border:1px solid var(--line);background:#fff;color:var(--text);padding:11px 14px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:9px;box-shadow:0 6px 16px rgba(17,24,39,.05)}.primary{border:none;background:var(--gradient);color:#fff;box-shadow:0 12px 28px rgba(37,99,235,.18)}.author-pill{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--text-2);font-size:.88rem}.author-pill strong{color:var(--green)}
+    .content{padding:26px;max-width:1500px;margin:0 auto}.view{display:none;animation:fade .32s ease}.view.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .hero{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:22px;align-items:stretch}.hero-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:30px;background:linear-gradient(180deg,#fffaf2,#ffffff);box-shadow:var(--shadow);padding:34px}.hero-card::after{content:"";position:absolute;inset:auto -20% -46% -6%;height:230px;background:radial-gradient(circle,rgba(16,185,129,.18),transparent 58%);pointer-events:none}.logo-strip{width:min(360px,100%);height:auto;display:block;margin-bottom:24px}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(16,185,129,.25);background:#ecfdf5;color:#047857;border-radius:999px;padding:8px 12px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:800}
+    .hero h1{font-size:clamp(2.15rem,4.6vw,4.8rem);line-height:.96;margin:22px 0 16px;letter-spacing:-.055em}.grad{background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:720px;color:var(--text-2);font-size:1.02rem;line-height:1.72}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 22px}.hero-actions button{padding:13px 18px;border-radius:14px;border:1px solid var(--line);color:var(--text);background:#fff;cursor:pointer}.tech-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.tech{color:#1f2937;background:#fff;border:1px solid var(--line-2);padding:10px 12px;border-radius:999px;font-size:.86rem}
+    .hero-visual{border:1px solid var(--line);border-radius:30px;background:#fff;box-shadow:var(--shadow);padding:18px;display:grid;place-items:center;overflow:hidden}.hero-visual img{width:100%;height:auto;border-radius:22px;display:block}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}.kpi{border:1px solid var(--line);border-radius:20px;background:#fff;padding:17px;min-height:124px;box-shadow:0 8px 20px rgba(17,24,39,.04)}.kpi .label{color:var(--muted);font-size:.82rem}.kpi strong{display:block;font-size:1.85rem;margin:9px 0 5px;letter-spacing:-.03em}.trend{font-size:.82rem;color:#059669}.trend.warn{color:#d97706}.trend.bad{color:#dc2626}.mini-bars{display:flex;gap:5px;align-items:end;height:34px;margin-top:13px}.mini-bars i{flex:1;border-radius:999px;background:var(--gradient);opacity:.85}
+    .section-head{display:flex;justify-content:space-between;gap:18px;align-items:end;margin:34px 0 16px}.section-head h2{font-size:clamp(1.45rem,2.6vw,2.35rem);margin:0;letter-spacing:-.035em}.section-head p{margin:8px 0 0;color:var(--muted);max-width:720px}.filters{display:flex;gap:10px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:10px 13px;cursor:pointer}.chip.active,.chip:hover{color:#047857;border-color:#8ddfc6;background:#ecfdf5}
+    .two-col{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:18px}.three-col{display:grid;grid-template-columns:1.15fr .85fr .85fr;gap:16px}.panel{border:1px solid var(--line);background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:20px}.panel h2,.panel h3{margin-top:0}
+    .pipeline{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:14px;overflow-x:auto;padding-bottom:4px}.stage{border:1px solid var(--line);border-radius:24px;background:#fff;padding:14px;min-height:430px}.stage-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.stage-head strong{display:block}.stage-head span{color:var(--muted);font-size:.82rem}.deal{border:1px solid var(--line-2);border-radius:18px;background:linear-gradient(180deg,#fff,#fbfdff);padding:14px;margin-bottom:10px;box-shadow:0 8px 16px rgba(17,24,39,.04)}.deal-top{display:flex;gap:10px;align-items:center}.deal img{width:42px;height:42px;border-radius:12px;object-fit:cover}.deal strong{display:block}.deal small{display:block;color:var(--muted);margin-top:2px}.deal .amount{margin-top:12px;font-weight:900}.deal-actions{display:flex;gap:8px;margin-top:12px}.deal-actions button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;cursor:pointer;color:var(--text)}
+    .list{display:grid;gap:12px}.list-item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:18px;background:#fff}.list-item img{width:56px;height:56px;border-radius:16px;object-fit:cover}.list-item strong{display:block}.list-item span{display:block;color:var(--muted);font-size:.84rem}.amount{font-weight:800}
+    .table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse}.table th,.table td{padding:13px 12px;border-bottom:1px solid #f0eee8;text-align:left;font-size:.92rem}.table th{color:#64748b;font-weight:650}.status{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 10px;font-size:.78rem;font-weight:850}.status.ok{background:#ecfdf5;color:#15803d}.status.warn{background:#fff7ed;color:#c2410c}.status.bad{background:#fef2f2;color:#b91c1c}.status.info{background:#eff6ff;color:#1d4ed8}.status.purple{background:#f5f3ff;color:#6d28d9}
+    .stats{display:grid;gap:14px}.stat-card{padding:18px;border-radius:22px;border:1px solid var(--line);background:#fff}.stat-card strong{display:block;font-size:1.55rem;margin:6px 0 4px}.stat-card small{color:var(--muted)}
+    .chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;height:220px;gap:12px;padding-top:18px}.bar{border-radius:18px 18px 10px 10px;background:var(--gradient);position:relative;box-shadow:0 8px 20px rgba(37,99,235,.14)}.bar span{position:absolute;left:50%;transform:translateX(-50%);bottom:-28px;color:var(--muted);font-size:.77rem}.bar::after{content:attr(data-val);position:absolute;top:-26px;left:50%;transform:translateX(-50%);color:var(--text);font-size:.75rem}
+    .activity{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:18px;background:#fff}.activity input{width:18px;height:18px;accent-color:var(--green)}.activity strong{display:block}.activity span{display:block;color:var(--muted);font-size:.84rem}.activity.done{opacity:.62;text-decoration:line-through}
+    .form{display:grid;gap:14px}.field{display:grid;gap:8px}.field label{color:#64748b;font-size:.86rem}.field input,.field select{width:100%;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:14px;padding:12px 14px;outline:none}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .insights{display:grid;gap:12px}.insight{padding:16px;border-radius:18px;border:1px solid var(--line);background:#fff}.insight strong{display:block;margin-bottom:6px}.insight p{margin:0;color:var(--text-2);line-height:1.55}
+    .modal{position:fixed;inset:0;background:rgba(17,24,39,.36);display:none;align-items:center;justify-content:center;padding:20px;z-index:60}.modal.active{display:flex}.modal-card{width:min(700px,96vw);background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 25px 60px rgba(17,24,39,.22);padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px}.close{background:#fff;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 12px;cursor:pointer}
+    .toast{position:fixed;right:20px;bottom:20px;display:grid;gap:10px;z-index:80}.toast-item{min-width:280px;max-width:360px;background:#fff;border:1px solid var(--line);color:var(--text);border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px rgba(17,24,39,.16);display:flex;gap:12px;animation:slide .25s ease}.toast-icon{width:36px;height:36px;border-radius:12px;background:var(--gradient);display:grid;place-items:center;font-weight:900;color:#fff}@keyframes slide{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.toast-item strong{display:block;margin-bottom:2px}.toast-item p{margin:0;color:var(--text-2);font-size:.88rem;line-height:1.45}
+    .footer-credit{margin-top:28px;padding:18px 20px;border:1px solid var(--line);border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;box-shadow:var(--shadow)}.footer-credit .credit-copy{display:flex;align-items:center;gap:14px;min-width:min(100%,520px)}.footer-credit .credit-copy img{width:56px;height:56px;border-radius:16px;display:block;object-fit:cover;box-shadow:0 8px 24px rgba(37,99,235,.10)}.footer-credit strong{display:block;font-size:1rem}.footer-credit span,.footer-credit p{color:var(--muted);margin:4px 0 0}
+    @media(max-width:1200px){.hero{grid-template-columns:1fr}.two-col,.three-col{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:980px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:0;top:0;bottom:0;width:min(320px,86vw);transform:translateX(-105%);transition:.25s ease}.sidebar.open{transform:translateX(0)}.mobile-toggle{display:inline-flex}.search{min-width:0;width:min(420px,48vw)}.topbar{padding:16px 18px}.content{padding:18px}}
+    @media(max-width:720px){.kpis{grid-template-columns:1fr}.hero-card{padding:23px}.topbar .actions .hide-sm{display:none}.section-head{display:block}.filters{margin-top:14px}.form-grid{grid-template-columns:1fr}.brand-logo{max-width:190px}.hero h1{font-size:2.45rem}.logo-strip{width:260px}.panel{padding:16px}.footer-credit{padding:16px}.footer-credit .credit-copy{align-items:flex-start}.search{display:none}.list-item{grid-template-columns:48px minmax(0,1fr)}.list-item .amount{grid-column:2/3}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page-link="overview" aria-label="RM Solutions">
+        <img class="brand-logo" src="assets/rm-logo-horizontal.png" alt="Logo horizontal de RM Solutions" />
+        <span class="brand-caption">Mockup CRM simplificado · Pipeline y relaciones comerciales</span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <button class="active" data-page="overview"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 13h7V4H4v9Zm9 7h7V4h-7v16ZM4 20h7v-5H4v5Z"/></svg>Resumen ejecutivo</button>
+        <button data-page="pipeline"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 6h4v12H4zM10 6h4v12h-4zM16 6h4v12h-4z"/></svg>Pipeline</button>
+        <button data-page="contacts"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Contactos</button>
+        <button data-page="activities"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Actividades</button>
+        <button data-page="reports"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19V5M4 19h17M8 16V9M13 16V6M18 16v-4"/></svg>Reportes</button>
+      </nav>
+      <div class="sidebar-card">
+        <small>Propuesta vendible</small>
+        <strong>“Necesito ordenar mis clientes y saber en qué etapa está cada venta.”</strong>
+        <p>Este CRM simplificado muestra relaciones, pipeline, actividades y reportes comerciales para empresas con equipo de ventas.</p>
+      </div>
+      <div class="credit">
+        <img src="assets/rm-icon.png" alt="Logo RM Solutions" />
+        <div><strong>Rolando Medrano</strong><span>Autor del mockup navegable</span><span class="role">Diseño UI · Prototipo HTML · RM Solutions</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-toggle" id="menuBtn" aria-label="Abrir navegación"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="globalSearch" type="search" placeholder="Buscar cliente, empresa, oportunidad o etapa" /></div>
+        </div>
+        <div class="actions">
+          <div class="author-pill hide-sm">Diseñado por <strong>Rolando Medrano</strong></div>
+          <button class="pill-btn">Trimestre actual</button>
+          <button class="pill-btn hide-sm" data-page-direct="reports">Ver reportes</button>
+          <button class="pill-btn primary" id="newDealBtn">Nueva oportunidad</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="overview">
+          <div class="hero">
+            <div class="hero-card">
+              <img class="logo-strip" src="assets/rm-logo-horizontal.png" alt="RM Solutions" />
+              <span class="eyebrow">CRM simplificado para equipos de ventas</span>
+              <h1>Gestiona relaciones, oportunidades y tu <span class="grad">pipeline</span> comercial.</h1>
+              <p>Mockup navegable para empresas que necesitan ordenar prospectos, clientes, seguimientos y oportunidades de venta sin perder visibilidad del avance comercial.</p>
+              <div class="hero-actions"><button class="primary" data-page-direct="pipeline">Ver pipeline</button><button data-page-direct="contacts">Explorar contactos</button></div>
+              <div class="tech-row"><span class="tech">Prospectos</span><span class="tech">Pipeline</span><span class="tech">Seguimientos</span><span class="tech">Reportes comerciales</span></div>
+            </div>
+            <aside class="hero-visual"><img src="assets/hero-crm.svg" alt="Panel visual del CRM simplificado" /></aside>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi"><div class="label">Oportunidades activas</div><strong>42</strong><div class="trend">▲ 11 nuevas este mes</div><div class="mini-bars"><i style="height:25%"></i><i style="height:42%"></i><i style="height:55%"></i><i style="height:73%"></i><i style="height:88%"></i></div></div>
+            <div class="kpi"><div class="label">Pipeline estimado</div><strong>C$ 1.8M</strong><div class="trend">▲ 18.5% vs trimestre anterior</div><div class="mini-bars"><i style="height:32%"></i><i style="height:48%"></i><i style="height:66%"></i><i style="height:72%"></i><i style="height:90%"></i></div></div>
+            <div class="kpi"><div class="label">Tasa de conversión</div><strong>69%</strong><div class="trend">Alta calidad de prospectos</div><div class="mini-bars"><i style="height:44%"></i><i style="height:52%"></i><i style="height:60%"></i><i style="height:64%"></i><i style="height:69%"></i></div></div>
+            <div class="kpi"><div class="label">Seguimientos vencidos</div><strong>6</strong><div class="trend warn">Requiere atención</div><div class="mini-bars"><i style="height:12%"></i><i style="height:20%"></i><i style="height:22%"></i><i style="height:28%"></i><i style="height:18%"></i></div></div>
+          </div>
+
+          <div class="section-head"><div><span class="eyebrow">Visión comercial</span><h2>Lo que cualquier empresa con ventas necesita ver</h2><p>Pipeline, próximos seguimientos, contactos clave y valor de oportunidades para actuar con prioridad.</p></div></div>
+          <div class="three-col">
+            <div class="panel"><h2>Ingresos proyectados</h2><div class="chart"><div class="bar" style="height:38%" data-val="180k"><span>Ene</span></div><div class="bar" style="height:45%" data-val="220k"><span>Feb</span></div><div class="bar" style="height:58%" data-val="310k"><span>Mar</span></div><div class="bar" style="height:73%" data-val="480k"><span>Abr</span></div><div class="bar" style="height:82%" data-val="620k"><span>May</span></div><div class="bar" style="height:66%" data-val="390k"><span>Jun</span></div><div class="bar" style="height:92%" data-val="710k"><span>Jul</span></div></div></div>
+            <div class="panel"><h2>Contactos calientes</h2><div class="list" id="hotContacts"></div></div>
+            <aside class="stats"><div class="stat-card"><small>Tiempo promedio de cierre</small><strong>21 días</strong><span class="trend">Mejorando 13%</span></div><div class="stat-card"><small>Valor promedio por deal</small><strong>C$ 43,200</strong><span class="trend">Ticket saludable</span></div><div class="stat-card"><small>Actividades completadas</small><strong>87%</strong><span class="trend">Buen ritmo comercial</span></div></aside>
+          </div>
+        </section>
+
+        <section class="view" id="pipeline">
+          <div class="section-head"><div><span class="eyebrow">Pipeline</span><h2>Gestión visual de oportunidades</h2><p>Etapas comerciales para dar seguimiento desde el primer contacto hasta el cierre.</p></div><div class="filters"><button class="chip active" id="allStagesBtn">Todas</button><button class="chip" id="openStagesBtn">Abiertas</button><button class="chip" id="wonStagesBtn">Ganadas</button></div></div>
+          <div class="pipeline" id="pipelineBoard"></div>
+        </section>
+
+        <section class="view" id="contacts">
+          <div class="section-head"><div><span class="eyebrow">Contactos y empresas</span><h2>Relaciones comerciales ordenadas</h2><p>Centraliza datos de clientes, etapa, responsable y próximo paso.</p></div><button class="pill-btn primary" id="newContactBtn">Nuevo contacto</button></div>
+          <div class="panel"><div class="table-wrap"><table class="table"><thead><tr><th>Contacto</th><th>Empresa</th><th>Segmento</th><th>Etapa</th><th>Valor</th><th>Responsable</th></tr></thead><tbody id="contactsBody"></tbody></table></div></div>
+        </section>
+
+        <section class="view" id="activities">
+          <div class="section-head"><div><span class="eyebrow">Actividades</span><h2>Seguimientos y tareas comerciales</h2><p>El valor del CRM está en que ningún seguimiento importante se pierda.</p></div><button class="pill-btn primary" id="addActivityBtn">Agregar actividad</button></div>
+          <div class="two-col">
+            <div class="panel"><h2>Lista de tareas</h2><div class="list" id="activityList"></div></div>
+            <aside class="panel"><h2>Prioridades del día</h2><div class="insights"><div class="insight"><strong>Seguimiento urgente</strong><p>Distribuidora Alfa tiene propuesta enviada y alta probabilidad de cierre.</p></div><div class="insight"><strong>Mejor oportunidad</strong><p>Novatek Solutions tiene ticket alto y requerimiento claro de dashboard comercial.</p></div><div class="insight"><strong>Crédito de autoría</strong><p>Mockup diseñado y desarrollado por Rolando Medrano para RM Solutions.</p></div></div></aside>
+          </div>
+        </section>
+
+        <section class="view" id="reports">
+          <div class="section-head"><div><span class="eyebrow">Reportes</span><h2>Métricas comerciales para dirección</h2><p>Reportes de pipeline, conversión, actividades y fuentes de oportunidades.</p></div><button class="pill-btn primary" id="exportBtn">Exportar reporte</button></div>
+          <div class="two-col">
+            <div class="panel"><h2>Top oportunidades por valor</h2><div class="list" id="topDeals"></div></div>
+            <aside class="panel"><h2>Insights comerciales</h2><div class="insights"><div class="insight"><strong>Etapa crítica</strong><p>La mayor fuga ocurre entre propuesta y negociación. Conviene mejorar seguimiento post-cotización.</p></div><div class="insight"><strong>Fuente más rentable</strong><p>Referidos generan menos volumen, pero tienen el ticket promedio más alto.</p></div><div class="insight"><strong>Oportunidad</strong><p>Automatizar recordatorios podría reducir los seguimientos vencidos en más de 40%.</p></div></div></aside>
+          </div>
+        </section>
+
+        <section class="footer-credit" aria-label="Créditos del mockup">
+          <div class="credit-copy"><img src="assets/rm-icon.png" alt="Isotipo RM Solutions" /><div><strong>Mockup diseñado y desarrollado por Rolando Medrano</strong><span>Autor de la propuesta visual y técnica · RM Solutions</span><p>Prototipo comercial orientado a empresas que necesitan ordenar clientes, oportunidades, seguimientos y pipeline de ventas.</p></div></div>
+          <img class="brand-logo" src="assets/rm-logo-horizontal.png" alt="Logo de RM Solutions" style="max-width:280px" />
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal" id="dealModal" role="dialog" aria-modal="true" aria-label="Nueva oportunidad">
+    <div class="modal-card">
+      <div class="modal-head"><div><span class="eyebrow">Nueva oportunidad</span><h2>Registrar oportunidad comercial</h2></div><button class="close" data-close="dealModal">Cerrar</button></div>
+      <div class="form">
+        <div class="form-grid"><div class="field"><label>Cliente / empresa</label><input id="dealCompany" value="Nuevo prospecto PYME" /></div><div class="field"><label>Contacto</label><input id="dealContact" value="Gerente Comercial" /></div></div>
+        <div class="form-grid"><div class="field"><label>Valor estimado</label><input id="dealValue" type="number" value="36500" /></div><div class="field"><label>Etapa</label><select id="dealStage"><option>Nuevo</option><option>Contactado</option><option>Propuesta</option><option>Negociación</option></select></div></div>
+        <button class="pill-btn primary" id="saveDealBtn" style="justify-content:center">Guardar oportunidad simulada</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="activityModal" role="dialog" aria-modal="true" aria-label="Nueva actividad">
+    <div class="modal-card">
+      <div class="modal-head"><div><span class="eyebrow">Nueva actividad</span><h2>Agregar seguimiento</h2></div><button class="close" data-close="activityModal">Cerrar</button></div>
+      <div class="form">
+        <div class="field"><label>Actividad</label><input id="activityText" value="Llamar para confirmar decisión de compra" /></div>
+        <div class="form-grid"><div class="field"><label>Relacionado con</label><input id="activityRelated" value="Distribuidora Alfa" /></div><div class="field"><label>Prioridad</label><select id="activityPriority"><option>Alta</option><option>Media</option><option>Baja</option></select></div></div>
+        <button class="pill-btn primary" id="saveActivityBtn" style="justify-content:center">Guardar actividad simulada</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script>
+    const stages=['Nuevo','Contactado','Propuesta','Negociación','Ganado'];
+    const avatarMap=['assets/avatar-alfa.svg','assets/avatar-clinica.svg','assets/avatar-agro.svg','assets/avatar-tech.svg','assets/avatar-retail.svg'];
+    const deals=[
+      {id:1,company:'Distribuidora Alfa',contact:'Carlos Méndez',stage:'Propuesta',value:84500,owner:'Rolando Medrano',avatar:'assets/avatar-alfa.svg',source:'Referido'},
+      {id:2,company:'Clínica Central',contact:'Dra. Vega',stage:'Contactado',value:45200,owner:'Ventas RM',avatar:'assets/avatar-clinica.svg',source:'Web'},
+      {id:3,company:'Agroexportadora Pacífico',contact:'Lucía Salazar',stage:'Negociación',value:63200,owner:'Rolando Medrano',avatar:'assets/avatar-agro.svg',source:'LinkedIn'},
+      {id:4,company:'Novatek Solutions',contact:'Andrés Rivas',stage:'Nuevo',value:128000,owner:'Ventas RM',avatar:'assets/avatar-tech.svg',source:'Campaña'},
+      {id:5,company:'Retail Norte',contact:'María López',stage:'Ganado',value:51500,owner:'Rolando Medrano',avatar:'assets/avatar-retail.svg',source:'Referido'},
+      {id:6,company:'Farmacia Vida',contact:'Sofía Pérez',stage:'Propuesta',value:38600,owner:'Ventas RM',avatar:'assets/avatar-clinica.svg',source:'Web'}
+    ];
+    const activities=[
+      {id:1,text:'Enviar propuesta actualizada',related:'Distribuidora Alfa',priority:'Alta',done:false},
+      {id:2,text:'Llamar para confirmar requerimientos',related:'Clínica Central',priority:'Media',done:false},
+      {id:3,text:'Revisar presupuesto con gerencia',related:'Agroexportadora Pacífico',priority:'Alta',done:false},
+      {id:4,text:'Enviar demo del dashboard comercial',related:'Novatek Solutions',priority:'Media',done:true}
+    ];
+    let pipelineFilter='Todas';
+    const qs=s=>document.querySelector(s), qsa=s=>document.querySelectorAll(s);
+    const fmt=n=>'C$ '+Number(n).toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2});
+    function toast(title,msg){const el=document.createElement('div');el.className='toast-item';el.innerHTML=`<div class="toast-icon">✓</div><div><strong>${title}</strong><p>${msg}</p></div>`;qs('#toast').appendChild(el);setTimeout(()=>el.remove(),4200)}
+    function stageClass(s){return s==='Ganado'?'ok':s==='Negociación'?'warn':s==='Propuesta'?'info':s==='Contactado'?'purple':'info'}
+    function renderPipeline(){
+      let visibleStages=stages;
+      if(pipelineFilter==='Abiertas') visibleStages=stages.filter(s=>s!=='Ganado');
+      if(pipelineFilter==='Ganadas') visibleStages=['Ganado'];
+      qs('#pipelineBoard').innerHTML=visibleStages.map(stage=>{
+        const items=deals.filter(d=>d.stage===stage);
+        const total=items.reduce((a,d)=>a+d.value,0);
+        return `<section class="stage"><div class="stage-head"><div><strong>${stage}</strong><span>${items.length} oportunidades · ${fmt(total)}</span></div><span class="status ${stageClass(stage)}">${stage}</span></div>${items.map(dealCard).join('')||'<div class="insight"><strong>Sin oportunidades</strong><p>No hay deals en esta etapa.</p></div>'}</section>`;
+      }).join('');
+    }
+    function dealCard(d){return `<article class="deal"><div class="deal-top"><img src="${d.avatar}" alt="${d.company}"><div><strong>${d.company}</strong><small>${d.contact} · ${d.source}</small></div></div><div class="amount">${fmt(d.value)}</div><div class="deal-actions"><button onclick="advanceDeal(${d.id})">Avanzar</button><button onclick="markWon(${d.id})">Ganar</button></div></article>`}
+    function renderContacts(){
+      qs('#contactsBody').innerHTML=deals.map(d=>`<tr><td><strong>${d.contact}</strong></td><td>${d.company}</td><td>${d.source}</td><td><span class="status ${stageClass(d.stage)}">${d.stage}</span></td><td>${fmt(d.value)}</td><td>${d.owner}</td></tr>`).join('');
+    }
+    function renderHotContacts(){
+      qs('#hotContacts').innerHTML=deals.filter(d=>d.stage!=='Ganado').slice(0,4).map(d=>`<div class="list-item"><img src="${d.avatar}" alt="${d.company}"><div><strong>${d.contact}</strong><span>${d.company} · ${d.stage}</span></div><div class="amount">${fmt(d.value)}</div></div>`).join('');
+    }
+    function renderActivities(){
+      qs('#activityList').innerHTML=activities.map(a=>`<label class="activity ${a.done?'done':''}"><input type="checkbox" ${a.done?'checked':''} onchange="toggleActivity(${a.id})"><div><strong>${a.text}</strong><span>${a.related} · Prioridad ${a.priority}</span></div><span class="status ${a.priority==='Alta'?'bad':a.priority==='Media'?'warn':'ok'}">${a.priority}</span></label>`).join('');
+    }
+    function renderReports(){
+      qs('#topDeals').innerHTML=[...deals].sort((a,b)=>b.value-a.value).slice(0,5).map(d=>`<div class="list-item"><img src="${d.avatar}" alt="${d.company}"><div><strong>${d.company}</strong><span>${d.stage} · ${d.owner}</span></div><div class="amount">${fmt(d.value)}</div></div>`).join('');
+    }
+    function advanceDeal(id){
+      const d=deals.find(x=>x.id===id); if(!d) return;
+      const idx=stages.indexOf(d.stage);
+      if(idx>=0 && idx<stages.length-1){d.stage=stages[idx+1]; toast('Oportunidad avanzada',`${d.company} pasó a ${d.stage}.`);}
+      else toast('Etapa final',`${d.company} ya está en etapa final.`);
+      renderAll();
+    }
+    function markWon(id){const d=deals.find(x=>x.id===id); if(!d) return; d.stage='Ganado'; toast('Venta ganada',`${d.company} fue marcada como ganada.`); renderAll();}
+    function toggleActivity(id){const a=activities.find(x=>x.id===id); if(!a) return; a.done=!a.done; renderActivities(); toast(a.done?'Actividad completada':'Actividad reabierta',`${a.text}`);}
+    function showPage(id){qsa('.view').forEach(v=>v.classList.toggle('active',v.id===id));qsa('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));qs('#sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+    function renderAll(){renderPipeline();renderContacts();renderHotContacts();renderActivities();renderReports();}
+    qsa('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+    qsa('[data-page-direct]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.pageDirect)));
+    qsa('[data-page-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.pageLink)}));
+    qs('#menuBtn').addEventListener('click',()=>qs('#sidebar').classList.toggle('open'));
+    qsa('[data-close]').forEach(b=>b.addEventListener('click',()=>qs('#'+b.dataset.close).classList.remove('active')));
+    qs('#newDealBtn').addEventListener('click',()=>qs('#dealModal').classList.add('active'));
+    qs('#newContactBtn').addEventListener('click',()=>qs('#dealModal').classList.add('active'));
+    qs('#addActivityBtn').addEventListener('click',()=>qs('#activityModal').classList.add('active'));
+    qs('#saveDealBtn').addEventListener('click',()=>{
+      const company=qs('#dealCompany').value.trim(), contact=qs('#dealContact').value.trim(), value=Number(qs('#dealValue').value||0), stage=qs('#dealStage').value;
+      if(!company||!contact||value<=0) return toast('Datos incompletos','Completa empresa, contacto y valor estimado.');
+      deals.unshift({id:Date.now(),company,contact,stage,value,owner:'Rolando Medrano',avatar:avatarMap[deals.length%avatarMap.length],source:'Mockup'});
+      qs('#dealModal').classList.remove('active'); renderAll(); toast('Oportunidad creada',`${company} fue agregada al pipeline.`); showPage('pipeline');
+    });
+    qs('#saveActivityBtn').addEventListener('click',()=>{
+      const text=qs('#activityText').value.trim(), related=qs('#activityRelated').value.trim(), priority=qs('#activityPriority').value;
+      if(!text||!related) return toast('Datos incompletos','Completa actividad y relación.');
+      activities.unshift({id:Date.now(),text,related,priority,done:false});
+      qs('#activityModal').classList.remove('active'); renderActivities(); toast('Actividad agregada',`Seguimiento creado para ${related}.`); showPage('activities');
+    });
+    qs('#allStagesBtn').addEventListener('click',()=>{pipelineFilter='Todas';qsa('#pipeline .chip').forEach(c=>c.classList.remove('active'));qs('#allStagesBtn').classList.add('active');renderPipeline()});
+    qs('#openStagesBtn').addEventListener('click',()=>{pipelineFilter='Abiertas';qsa('#pipeline .chip').forEach(c=>c.classList.remove('active'));qs('#openStagesBtn').classList.add('active');renderPipeline()});
+    qs('#wonStagesBtn').addEventListener('click',()=>{pipelineFilter='Ganadas';qsa('#pipeline .chip').forEach(c=>c.classList.remove('active'));qs('#wonStagesBtn').classList.add('active');renderPipeline()});
+    qs('#exportBtn').addEventListener('click',()=>toast('Reporte exportado','Se generó un reporte comercial simulado para presentación.'));
+    qs('#globalSearch').addEventListener('input',e=>{
+      const term=e.target.value.trim().toLowerCase();
+      if(!term){renderAll();return;}
+      showPage('contacts');
+      const filtered=deals.filter(d=>(d.company+d.contact+d.stage+d.owner+d.source+String(d.value)).toLowerCase().includes(term));
+      qs('#contactsBody').innerHTML=filtered.map(d=>`<tr><td><strong>${d.contact}</strong></td><td>${d.company}</td><td>${d.source}</td><td><span class="status ${stageClass(d.stage)}">${d.stage}</span></td><td>${fmt(d.value)}</td><td>${d.owner}</td></tr>`).join('')||'<tr><td colspan="6">No se encontraron resultados.</td></tr>';
+    });
+    renderAll();
+  </script>
+</body>
+</html>

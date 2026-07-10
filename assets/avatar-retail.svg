@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+<rect width="240" height="240" rx="60" fill="url(#g)"/>
+<circle cx="120" cy="98" r="38" fill="#FFFFFF" fill-opacity="0.88"/>
+<path d="M62 192c10-37 36-57 58-57s48 20 58 57" fill="#FFFFFF" fill-opacity="0.88"/>
+<text x="120" y="132" text-anchor="middle" fill="#0F172A" font-family="Arial" font-size="44" font-weight="700">RN</text>
+<defs><linearGradient id="g" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse"><stop stop-color="#F59E0B"/><stop offset="1" stop-color="#EF4444"/></linearGradient></defs>
+</svg>
